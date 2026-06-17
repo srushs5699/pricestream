@@ -1,0 +1,58 @@
+type Product {
+  id: String!
+  name: String!
+  category: String!
+  currentPrice: Float!
+  originalPrice: Float!
+  priceChange: Float!
+  priceChangePercent: Float!
+  movingAverage: Float!
+  signal: SignalType!
+  lastUpdated: String!
+}
+
+type PricePoint {
+  timestamp: String!
+  price: Float!
+}
+
+type Signal {
+  id: String!
+  productId: String!
+  productName: String!
+  triggerPrice: Float!
+  movingAverage: Float!
+  dropPercent: Float!
+  triggeredAt: String!
+}
+
+type WatchlistItem {
+  productId: String!
+  userId: String!
+  threshold: Float!
+  addedAt: String!
+}
+
+enum SignalType {
+  BUY
+  WATCH
+  NEUTRAL
+}
+
+type Query {
+  products: [Product!]!
+  product(id: String!): Product
+  priceHistory(productId: String!): [PricePoint!]!
+  signals(limit: Int): [Signal!]!
+  watchlist(userId: String!): [Product!]!
+}
+
+type Mutation {
+  addToWatchlist(userId: String!, productId: String!, threshold: Float!): WatchlistItem!
+  removeFromWatchlist(userId: String!, productId: String!): Boolean!
+}
+
+type Subscription {
+  priceUpdated: Product!
+  signalFired: Signal!
+}

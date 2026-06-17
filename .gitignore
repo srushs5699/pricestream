@@ -1,0 +1,12 @@
+data/*.csv
+data/*.parquet
+node_modules/
+frontend/build/
+backend/pricestream
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+__pycache__/
+*.pyc
+.env
